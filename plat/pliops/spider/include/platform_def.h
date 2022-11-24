@@ -80,7 +80,7 @@
 #else   // spider-soc
 #define SPIDER_ROM_ADD      0xC004000000
 #define SPIDER_GPRAM_ADD    0xC000000000
-#define SPIDER_UART_ADD     0x101f1000
+#define SPIDER_UART_ADD     0xD000817000
 #endif
 /*
  * Partition memory into secure ROM, non-secure DRAM, secure "SRAM",

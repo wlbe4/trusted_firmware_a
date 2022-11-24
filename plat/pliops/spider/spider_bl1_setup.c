@@ -30,7 +30,7 @@ void bl1_early_platform_setup(void)
 {
 	/* Initialize the console to provide early debug support */
 	spider_console_init();
-    NOTICE("bl1_early_platform_setup ------->\n"); 
+    NOTICE("bl1_early_platform_setup ------->\n");
     if (g_early_break_)
     {   // Use set var g_early_break_=0 on the 'DEBUG CONSOLE' window
         NOTICE("bl1_early_platform_setup is waiting for GDB\nset var g_early_break_=0 on the 'DEBUG CONSOLE' window\n");
