@@ -78,3 +78,34 @@ BL2_SOURCES		+=	drivers/io/io_semihosting.c		\
 BL2_SOURCES		+=	lib/cpus/aarch64/aem_generic.S		\
 				${PLAT_SPIDER_PATH}/spider_helpers.S 	\
 				lib/cpus/aarch64/cortex_a53.S
+
+# Allow detection of GIC-600
+GICV3_SUPPORT_GIC600	:=	1
+ENABLE_PIE				:=	1
+USE_COHERENT_MEM		:=	1
+RESET_TO_BL31			:=	1
+
+# Include GICv3 driver files
+include drivers/arm/gic/v3/gicv3.mk
+SPIDER_BL31_SOURCES	:=  ${PLAT_SPIDER_PATH}/spider_bl31_setup.c \
+						${PLAT_SPIDER_PATH}/spider_topology.c	\
+						${PLAT_SPIDER_PATH}/spider_psci.c	\
+						${PLAT_SPIDER_PATH}/spider_helpers.S \
+						lib/cpus/aarch64/cortex_a53.S
+#PSCI Sources.
+PSCI_SOURCES		:=	plat/common/plat_psci_common.c				\
+
+#Timer sources
+TIMER_SOURCES		:=	drivers/delay_timer/generic_delay_timer.c	\
+						drivers/delay_timer/delay_timer.c		\
+
+#GIC sources.
+GIC_SOURCES		:=	plat/common/plat_gicv3.c		\
+					${GICV3_SOURCES}				\
+
+BL31_SOURCES	+=	${SPIDER_BL31_SOURCES}				\
+				${PSCI_SOURCES}						\
+				${GIC_SOURCES}						\
+				${TIMER_SOURCES}					\
+
+

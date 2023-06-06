@@ -168,3 +168,9 @@ int plat_get_mbedtls_heap(void **heap_addr, size_t *heap_size)
 	return get_mbedtls_heap_helper(heap_addr, heap_size);
 }
 #endif
+
+unsigned int plat_get_syscnt_freq2(void)
+{
+	/* Returning the Generic Timer Frequency */
+	return SYS_COUNTER_FREQ_IN_TICKS;
+}
