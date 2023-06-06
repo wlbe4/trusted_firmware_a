@@ -11,6 +11,7 @@
 #include <platform_def.h>
 
 	.globl	plat_get_my_entrypoint
+    .global plat_my_core_pos
     .globl	platform_mem_init
     .global plat_crash_console_putc
     .global plat_crash_console_init
@@ -20,6 +21,11 @@ func plat_get_my_entrypoint
 	mov	x0, #0
 	ret
 endfunc plat_get_my_entrypoint
+
+func plat_my_core_pos
+	mov	x0, #0
+	ret
+endfunc plat_my_core_pos
 
 /* -----------------------------------------------------
 * void platform_mem_init(void);
