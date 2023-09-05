@@ -231,24 +231,27 @@
  * GIC related constants
  */
 
-#define GICD_BASE			0x8000000
-#define GICC_BASE			0x8010000
-#define GICR_BASE			0x80A0000
+#define GICD_BASE			0xE000000000ULL
+// The GICC_BASE is only relevant for GICv2.
+// The code in arm_print_gic_regs checks the the version and will ignore it when in GICv3
+#define GICC_BASE			0
+#define GICR_BASE			0xE000060000ULL
 
 
-#define SPIDER_IRQ_SEC_SGI_0		8
-#define SPIDER_IRQ_SEC_SGI_1		9
-#define SPIDER_IRQ_SEC_SGI_2		10
-#define SPIDER_IRQ_SEC_SGI_3		11
-#define SPIDER_IRQ_SEC_SGI_4		12
-#define SPIDER_IRQ_SEC_SGI_5		13
-#define SPIDER_IRQ_SEC_SGI_6		14
-#define SPIDER_IRQ_SEC_SGI_7		15
+//#define SPIDER_IRQ_SEC_SGI_0		8
+//#define SPIDER_IRQ_SEC_SGI_1		9
+//#define SPIDER_IRQ_SEC_SGI_2		10
+//#define SPIDER_IRQ_SEC_SGI_3		11
+//#define SPIDER_IRQ_SEC_SGI_4		12
+//#define SPIDER_IRQ_SEC_SGI_5		13
+//#define SPIDER_IRQ_SEC_SGI_6		14
+//#define SPIDER_IRQ_SEC_SGI_7		15
 
 /******************************************************************************
  * On a GICv2 system, the Group 1 secure interrupts are treated as Group 0
  * interrupts.
  *****************************************************************************/
+/*
 #define PLATFORM_G1S_PROPS(grp)						\
 	INTR_PROP_DESC(SPIDER_IRQ_SEC_SGI_0, GIC_HIGHEST_SEC_PRIORITY,	\
 					   grp, GIC_INTR_CFG_EDGE),	\
@@ -268,6 +271,7 @@
 					   grp, GIC_INTR_CFG_EDGE)
 
 #define PLATFORM_G0_PROPS(grp)
+*/
 
 /*
  * DT related constants

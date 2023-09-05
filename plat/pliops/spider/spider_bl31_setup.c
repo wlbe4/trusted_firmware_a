@@ -24,16 +24,17 @@ static entry_point_info_t bl33_image_ep_info;
 /* get SPSR for BL33 entry */
 static uint32_t get_spsr_for_bl33_entry(void)
 {
-	unsigned long el_status;
-	unsigned long mode;
+	unsigned long mode = MODE_EL1;
 	uint32_t spsr;
+#ifdef EL2_IS_SUPPORTED
+	unsigned long el_status;
 
 	/* figure out what mode we enter the non-secure world */
 	el_status = read_id_aa64pfr0_el1() >> ID_AA64PFR0_EL2_SHIFT;
 	el_status &= ID_AA64PFR0_ELX_MASK;
 
 	mode = (el_status) ? MODE_EL2 : MODE_EL1;
-
+#endif
 	spsr = SPSR_64(mode, MODE_SP_ELX, DISABLE_ALL_EXCEPTIONS);
 	return spsr;
 }
