@@ -23,6 +23,8 @@
 #include <plat/common/platform.h>
 #include <services/std_svc.h>
 
+void fw_print(const char *fmt, ...);
+
 #if ENABLE_RUNTIME_INSTRUMENTATION
 PMF_REGISTER_SERVICE_SMC(rt_instr_svc, PMF_RT_INSTR_SVC_ID,
 	RT_INSTR_TOTAL_IDS, PMF_STORE_ENABLE)
@@ -78,6 +80,7 @@ uintptr_t get_arm_std_svc_args(unsigned int svc_mask)
  ******************************************************************************/
 void __init bl31_lib_init(void)
 {
+    fw_print("bl31_lib_init\n");
 	cm_init();
 }
 
@@ -87,6 +90,7 @@ void __init bl31_lib_init(void)
 void bl31_setup(u_register_t arg0, u_register_t arg1, u_register_t arg2,
 		u_register_t arg3)
 {
+    fw_print("bl31_setup\n");
 	/* Perform early platform-specific setup */
 	bl31_early_platform_setup2(arg0, arg1, arg2, arg3);
 
@@ -114,7 +118,7 @@ void bl31_main(void)
 {
 	NOTICE("BL31: %s\n", version_string);
 	NOTICE("BL31: %s\n", build_message);
-
+    fw_print("bl31_main\n");
 #if FEATURE_DETECTION
 	/* Detect if features enabled during compilation are supported by PE. */
 	detect_arch_features();
@@ -139,6 +143,7 @@ void bl31_main(void)
 
 	/* Initialize the runtime services e.g. psci. */
 	INFO("BL31: Initializing runtime services\n");
+    fw_print("BL31: Initializing runtime services\n");
 	runtime_svc_init();
 
 	/*
@@ -248,6 +253,11 @@ void __init bl31_prepare_next_image_entry(void)
 
 	INFO("BL31: Preparing for EL3 exit to %s world\n",
 		(image_type == SECURE) ? "secure" : "normal");
+    if(image_type == SECURE){
+        fw_print("BL31: Preparing for EL3 exit to secure world\n");
+    } else {
+        fw_print("BL31: Preparing for EL3 exit to normal world\n");
+    }
 	print_entry_point_info(next_image_info);
 	cm_init_my_context(next_image_info);
 

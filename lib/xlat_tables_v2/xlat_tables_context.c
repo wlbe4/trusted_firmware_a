@@ -223,13 +223,14 @@ void enable_mmu_el2(unsigned int flags)
 		      tf_xlat_ctx.va_max_address, EL2_REGIME);
 	enable_mmu_direct_el2(flags);
 }
-
+void spider_print_mmu(uint64_t * base_table);
 void enable_mmu_el3(unsigned int flags)
 {
 	setup_mmu_cfg((uint64_t *)&mmu_cfg_params, flags,
 		      tf_xlat_ctx.base_table, MAX_PHYS_ADDR,
 		      tf_xlat_ctx.va_max_address, EL3_REGIME);
 	enable_mmu_direct_el3(flags);
+    spider_print_mmu(tf_xlat_ctx.base_table);
 }
 
 void enable_mmu(unsigned int flags)

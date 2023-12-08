@@ -79,7 +79,7 @@
  * or into the bss section otherwise.
  */
 #define BASE_XLAT_TABLE					\
-	. = ALIGN(16);					\
+	. = ALIGN(4096);					\
 	__BASE_XLAT_TABLE_START__ = .;			\
 	*(.base_xlat_table)				\
 	__BASE_XLAT_TABLE_END__ = .;

@@ -40,15 +40,15 @@ endfunc platform_mem_init
 
 func plat_crash_console_putc
 	mov_imm	x1, PLAT_SPIDER_BOOT_UART_BASE
-	b	console_pl011_core_putc
+	b	console_spider_core_putc
 endfunc plat_crash_console_putc
 
 func plat_crash_console_init
 	mov_imm	x0, PLAT_SPIDER_BOOT_UART_BASE
-	b	console_pl011_core_init
+	b	console_spider_core_init
 endfunc plat_crash_console_init
 
 func plat_crash_console_flush
 	mov_imm	x0, PLAT_SPIDER_BOOT_UART_BASE
-	b	console_pl011_core_flush
+	b	console_spider_core_flush
 endfunc plat_crash_console_flush

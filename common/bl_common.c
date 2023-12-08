@@ -244,7 +244,20 @@ int load_auth_image(unsigned int image_id, image_info_t *image_data)
 
 	return err;
 }
-
+void console_spider_core_putc(uint32_t c, uint64_t uart_base_add);
+#define UARTBASE        (0xD000307000)
+char g_fw_print_buf[256];
+void fw_print(const char *fmt, ...);
+void fw_print(const char *fmt, ...)
+{
+	va_list args;
+	va_start(args, fmt);
+	(void)vsnprintf(g_fw_print_buf,sizeof(g_fw_print_buf), fmt, args);
+	va_end(args);
+    char *msg = g_fw_print_buf;
+    while(*msg)
+        console_spider_core_putc((uint32_t)(*msg++), UARTBASE);
+}
 /*******************************************************************************
  * Print the content of an entry_point_info_t structure.
  ******************************************************************************/
@@ -252,7 +265,8 @@ void print_entry_point_info(const entry_point_info_t *ep_info)
 {
 	INFO("Entry point address = 0x%lx\n", ep_info->pc);
 	INFO("SPSR = 0x%x\n", ep_info->spsr);
-
+    fw_print("Entry point address = 0x%lx\n", ep_info->pc);
+    fw_print("SPSR = 0x%x\n", ep_info->spsr);
 #define PRINT_IMAGE_ARG(n)					\
 	VERBOSE("Argument #" #n " = 0x%llx\n",			\
 		(unsigned long long) ep_info->args.arg##n)

@@ -93,7 +93,7 @@
 #define NS_DRAM0_SIZE			ULL(0xc0000000)
 
 #define SEC_SRAM_BASE			SPIDER_GPRAM_ADD
-#define SEC_SRAM_SIZE			0x00100000
+#define SEC_SRAM_SIZE			0x00200000  // 2MB
 
 #define SEC_DRAM_BASE			0x0e100000
 #define SEC_DRAM_SIZE			0x00f00000
@@ -155,8 +155,8 @@
  * Put BL3-1 at the top of the Trusted SRAM. BL31_BASE is calculated using the
  * current BL3-1 debug size plus a little space for growth.
  */
-#define BL31_BASE			(BL31_LIMIT - 0x60000)
-#define BL31_LIMIT			(BL_RAM_BASE + BL_RAM_SIZE)
+#define BL31_BASE			    (0x10000000)            // Offset 256MB on DRAM // (BL31_LIMIT - 0x60000)
+#define BL31_LIMIT			    (BL31_BASE+128*1024)    // (BL_RAM_BASE + BL_RAM_SIZE)
 #define BL31_PROGBITS_LIMIT		BL1_RW_BASE
 
 
@@ -222,10 +222,10 @@
 #define PLAT_SPIDER_FIP_BASE		0x00040000
 #define PLAT_SPIDER_FIP_MAX_SIZE		0x00400000
 
-#define DEVICE0_BASE			0x08000000  // CPU registers
-#define DEVICE0_SIZE			0x01000000
-#define DEVICE1_BASE			0x09000000  // Probably UART or actually all peripherals that UART happens to be the first one...
-#define DEVICE1_SIZE			0x00c00000
+#define DEVICE0_BASE			0xD000000000    // APB registers
+#define DEVICE0_SIZE			0x04000000      // 64MB space
+#define DEVICE1_BASE			0xE000000000    // GIC area
+#define DEVICE1_SIZE			0x04000000      // 64MB space
 
 /*
  * GIC related constants
