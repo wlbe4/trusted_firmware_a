@@ -187,7 +187,7 @@
 # error "Unsupported BL32_RAM_LOCATION_ID value"
 #endif
 /* non-secure uboot\barebox base */
-#define SPIDER_NS_IMAGE_OFFSET	U(0x00000000 + 128*1024*1024) // 128MB from start of DRAM
+#define SPIDER_NS_IMAGE_OFFSET	0x8000 // U(0x00000000 + 128*1024*1024) // 128MB from start of DRAM
 #define NS_IMAGE_OFFSET			(NS_DRAM0_BASE + 0x20000000)
 #define NS_IMAGE_MAX_SIZE		(NS_DRAM0_SIZE - 0x20000000)
 
