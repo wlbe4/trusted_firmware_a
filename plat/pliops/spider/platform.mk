@@ -91,6 +91,7 @@ include drivers/arm/gic/v3/gicv3.mk
 SPIDER_BL31_SOURCES	:=  ${PLAT_SPIDER_PATH}/spider_bl31_setup.c \
 						${PLAT_SPIDER_PATH}/spider_topology.c	\
 						${PLAT_SPIDER_PATH}/spider_psci.c	\
+						${PLAT_SPIDER_PATH}/plat_spider_gic.c 	\
 						${PLAT_SPIDER_PATH}/spider_helpers.S \
 						lib/cpus/aarch64/cortex_a53.S
 #PSCI Sources.

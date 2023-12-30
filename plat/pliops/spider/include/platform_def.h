@@ -36,8 +36,7 @@
 #define PLATFORM_CLUSTER0_CORE_COUNT	PLATFORM_MAX_CPUS_PER_CLUSTER
 #define PLATFORM_CLUSTER1_CORE_COUNT	PLATFORM_MAX_CPUS_PER_CLUSTER
 #endif
-#define PLATFORM_CORE_COUNT		(PLATFORM_CLUSTER0_CORE_COUNT + \
-					 PLATFORM_CLUSTER1_CORE_COUNT)
+#define PLATFORM_CORE_COUNT		1 //(PLATFORM_CLUSTER0_CORE_COUNT + PLATFORM_CLUSTER1_CORE_COUNT)
 
 #define SPIDER_PRIMARY_CPU		U(0)
 
@@ -231,12 +230,13 @@
  * GIC related constants
  */
 
-#define GICD_BASE			0xE000000000ULL
+#define PLAT_GICD_BASE			0xE000000000ULL
 // The GICC_BASE is only relevant for GICv2.
 // The code in arm_print_gic_regs checks the the version and will ignore it when in GICv3
-#define GICC_BASE			0
-#define GICR_BASE			0xE000060000ULL
-
+//#define PLAT_GICC_BASE			0
+#define PLAT_GICR_BASE			0xE000060000ULL
+#define SPIDER_GIC_BASE			PLAT_GICD_BASE
+#define SPIDER_GIC_SIZE			U(0x200000)
 
 //#define SPIDER_IRQ_SEC_SGI_0		8
 //#define SPIDER_IRQ_SEC_SGI_1		9
@@ -282,7 +282,13 @@
 /*
  * System counter
  */
+#ifdef QEMU_RUN
 #define SYS_COUNTER_FREQ_IN_TICKS	((1000 * 1000 * 1000) / 16)
+#else
+// Setting a low number makes the Linux boot very slow and then (after 2 hours) getting an exception.
+//#define SYS_COUNTER_FREQ_IN_TICKS	(2800000) // Running on Zebu with 2.8MHz so CPU runs at
+#define SYS_COUNTER_FREQ_IN_TICKS	(2800000*4) // Try 11.2MHz
+#endif
 
 /*
  * Maximum size of Event Log buffer used in Measured Boot Event Log driver

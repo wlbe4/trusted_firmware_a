@@ -14,6 +14,8 @@
 #include <plat/common/platform.h>
 #include <platform_def.h>
 #include "spider_private.h"
+#include "plat_spider_gic.h"
+
 //void fw_print(const char * msg);
 void console_spider_core_putc(uint32_t c, uint64_t uart_base_add);
 #define UARTBASE        (0xD000307000)
@@ -93,7 +95,8 @@ void bl31_early_platform_setup2(u_register_t arg0, u_register_t arg1,
 
 void bl31_platform_setup(void)
 {
-
+	plat_gic_driver_init();
+	plat_gic_init();
 }
 
 void bl31_plat_runtime_setup(void)
