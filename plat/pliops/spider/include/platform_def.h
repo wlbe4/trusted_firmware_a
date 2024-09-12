@@ -287,7 +287,8 @@
 #else
 // Setting a low number makes the Linux boot very slow and then (after 2 hours) getting an exception.
 //#define SYS_COUNTER_FREQ_IN_TICKS	(2800000) // Running on Zebu with 2.8MHz so CPU runs at
-#define SYS_COUNTER_FREQ_IN_TICKS	(2800000*4) // Try 11.2MHz
+//#define SYS_COUNTER_FREQ_IN_TICKS	(2800000*4) // Try 11.2MHz
+#define SYS_COUNTER_FREQ_IN_TICKS	((1300 * 1000 * 1000) / 16)
 #endif
 
 /*
